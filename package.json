@@ -1,0 +1,20 @@
+{
+  "name": "fire-rescue-command-center-apk",
+  "version": "6.0.0",
+  "description": "Android APK wrapper (Capacitor) for Fire Rescue Command Center V6 — React+TS rewrite (100% Offline-First Bilingual PWA)",
+  "private": true,
+  "scripts": {
+    "build:web": "npm --prefix web run build",
+    "test:web": "npm --prefix web run test",
+    "cap:sync": "npm run build:web && npx cap sync android",
+    "build:apk": "npm run cap:sync && cd android && ./gradlew assembleDebug",
+    "legacy:sync": "node sync-web.cjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://demotiles.maplibre.org http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
+    <meta name="theme-color" content="#0b1626" />
+    <meta
+      name="description"
+      content="Offline-first bilingual fire rescue command and readiness platform (training and planning aid)."
+    />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <title>Fire Rescue Command Center V6</title>
+    <script>
+      /* apply saved theme/lang before first paint to avoid a flash */
+      try {
+        var l = localStorage.getItem('frmcc.lang') || 'ar';
+        var t = localStorage.getItem('frmcc.theme') || 'dark';
+        var r = document.documentElement;
+        r.lang = l;
+        r.dir = l === 'ar' ? 'rtl' : 'ltr';
+        r.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This application requires JavaScript. / يتطلب هذا التطبيق تفعيل جافاسكربت.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens: industrial fire-service themes ─────────────────── */
+:root,
+[data-theme='dark'] {
+  --bg: #07101d;
+  --card: #101b2d;
+  --card2: #16243a;
+  --line: #263850;
+  --line-hi: #354f70;
+  --ink: #ecf2f9;
+  --muted: #8fa3bc;
+  --blue: #3898ec;
+  --orange: #f58220;
+  --red: #f04444;
+  --yellow: #f2be24;
+  --green: #2cc974;
+  --accent: #ea580c;
+  --focus: #ffbe55;
+  --r: 12px;
+  --sh: 0 10px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #eef3f9;
+  --card: #ffffff;
+  --card2: #f4f7fb;
+  --line: #cbd6e4;
+  --line-hi: #9fb3cc;
+  --ink: #0f1d2e;
+  --muted: #516275;
+  --blue: #0967b2;
+  --orange: #c65306;
+  --red: #c81e1e;
+  --yellow: #8a6500;
+  --green: #157a43;
+  --accent: #d9480f;
+  --focus: #a85500;
+  --sh: 0 6px 18px rgba(15, 32, 58, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color-scheme: light;
+}
+
+[data-theme='contrast'] {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --card2: #f1f5f9;
+  --line: #0f172a;
+  --line-hi: #000000;
+  --ink: #000000;
+  --muted: #1e293b;
+  --blue: #004499;
+  --orange: #b33c00;
+  --red: #b00000;
+  --yellow: #6b4e00;
+  --green: #006028;
+  --accent: #c23800;
+  --focus: #000000;
+  --sh: 0 2px 0 #0f172a;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-ink antialiased;
+  /* Offline-first: system font stack with good Arabic coverage (no webfont download) */
+  font-family: 'Segoe UI', 'SF Pro Text', system-ui, -apple-system, 'Noto Sans Arabic',
+    'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+  margin: 0;
+}
+
+/* Focus visibility — critical for gloved/touch + keyboard use */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-hi) transparent;
+}
+
+.card {
+  @apply bg-card rounded shadow-card border border-line;
+}
+
+.kpi-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* MapLibre needs an explicit size; double class beats .maplibregl-map specificity
+   because the map CSS is lazy-injected after globals.css. */
+.map-container.maplibregl-map {
+  position: absolute;
+  inset: 0;
+}
+
+.maplibregl-canvas {
+  outline: none;
+}
